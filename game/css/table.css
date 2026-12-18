@@ -1,0 +1,77 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#06222e;color:#f4e9d4;overflow:hidden}
+#harbor{width:1280px;height:720px;margin:0 auto;position:relative;padding:14px 22px 10px;
+ background:
+  radial-gradient(900px 300px at 50% -80px,#2b7a8c55,transparent 70%),
+  radial-gradient(700px 260px at 85% 110%,#c98a3d33,transparent 70%),
+  repeating-linear-gradient(90deg,#0a3442 0 118px,#09303e 118px 120px),
+  linear-gradient(#0d4256,#06222e);}
+#harbor:before{content:"";position:absolute;inset:8px;border:2px solid #c9a45c88;border-radius:18px;pointer-events:none}
+#topbar{display:flex;justify-content:space-between;align-items:center;height:44px}
+.brand{font-size:30px;letter-spacing:3px;color:#ffd98a;font-weight:bold;text-shadow:0 2px 0 #0009}
+.brand span{font-size:14px;letter-spacing:1px;color:#bfe3ea;font-style:italic}
+#roundBadge,#shellBadge{background:#04161ecc;border:1px solid #c9a45c;border-radius:999px;padding:7px 16px;font-size:15px;letter-spacing:1px}
+#shellBadge b{color:#ffd98a;font-size:19px}
+#opponentRow,#playerRow{display:flex;align-items:center;gap:14px}
+#opponentRow{height:138px}#playerRow{height:158px}
+.captain{display:flex;align-items:center;gap:8px;width:238px;flex:none;background:#04161eb8;border:1px solid #c9a45c66;border-radius:14px;padding:10px 12px}
+.portrait{font-size:42px;filter:drop-shadow(0 3px 3px #000)}
+.capName{font-size:16px;letter-spacing:1px;color:#ffd98a}.capSub{font-size:12px;color:#a9cdd6;font-style:italic}
+.life{margin-left:auto;font-size:24px;color:#ff8f9e}.life b{font-size:30px;color:#fff}
+#intentBox{width:126px;flex:none;text-align:center;background:#5c1f2acc;border:2px dashed #ff9d7a;border-radius:12px;padding:8px 4px;font-size:12px;letter-spacing:2px;color:#ffc4ae}
+#intentBox b{font-size:16px;color:#fff;letter-spacing:0}
+.hand{display:flex;gap:9px;flex:1;justify-content:center}
+.deckPile{font-size:44px;text-align:center;color:#d8c49a}.deckPile span{display:block;font-size:14px}
+.card{width:86px;height:122px;border-radius:12px;position:relative;cursor:pointer;flex:none;
+ background:linear-gradient(160deg,#fff8e6,#f3dfae);color:#20303a;border:3px solid #8a6a34;
+ box-shadow:0 6px 14px #000a,inset 0 0 0 3px #fff8;transition:transform .18s,box-shadow .18s;animation:deal .45s both}
+@keyframes deal{from{transform:translateY(-26px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.card:hover{transform:translateY(-12px) rotate(-1deg)}
+.card.selected{transform:translateY(-18px);box-shadow:0 0 0 4px #ffd98a,0 14px 22px #000c}
+.card.unaffordable{filter:grayscale(.55) brightness(.75)}
+.card .value{position:absolute;top:5px;left:9px;font-size:34px;font-weight:bold;line-height:1}
+.card .cost{position:absolute;top:6px;right:7px;background:#0d5a6e;color:#fff;border-radius:999px;padding:2px 8px;font-size:15px;font-weight:bold}
+.card .glyph{position:absolute;inset:34px 0 26px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.card .cardName{position:absolute;left:2px;right:16px;bottom:5px;text-align:center;font-size:11.5px;line-height:1.05;font-weight:bold;letter-spacing:.4px}
+.card .keyHint{position:absolute;bottom:24px;right:7px;font-size:11px;background:#20303a;color:#ffd98a;border-radius:4px;padding:1px 5px}
+.suit-wave{border-color:#1c7fa8}.suit-wave .glyph,.suit-wave .value{color:#14779f}
+.suit-shell{border-color:#c95f6e}.suit-shell .glyph,.suit-shell .value{color:#c04b5e}
+.suit-kelp{border-color:#3f9142}.suit-kelp .glyph,.suit-kelp .value{color:#2f7d34}
+.enemyHand .card{width:74px;height:104px;cursor:default}.enemyHand .card .glyph{font-size:42px}.enemyHand .card .value{font-size:28px}
+#lanes{display:flex;gap:18px;height:238px;margin-top:2px}
+.lane{flex:1;border-radius:16px;position:relative;cursor:pointer;padding:10px 12px;
+ background:linear-gradient(#ffffff14,#00000038),repeating-linear-gradient(0deg,#12556b 0 34px,#0f4c60 34px 36px);
+ border:2px solid #7fb6c488;box-shadow:inset 0 0 34px #0009}
+.lane:hover{border-color:#ffd98a}
+.laneHead{display:flex;justify-content:space-between;align-items:center}
+.laneName{font-size:17px;white-space:nowrap;letter-spacing:2px;color:#eaf7fa}
+.tideBadge{border-radius:999px;padding:4px 9px;font-size:12.5px;white-space:nowrap;font-weight:bold;color:#fff}
+.tide-wave{background:#14779f}.tide-shell{background:#c04b5e}.tide-kelp{background:#2f7d34}
+.laneCards{display:flex;justify-content:space-between;align-items:center;margin-top:12px;min-height:132px}
+.side{display:flex;gap:7px;min-width:190px}.side.enemySide{justify-content:flex-end}
+.lane .card{width:86px;height:120px;cursor:default}
+.vs{text-align:center;font-size:15px;color:#ffd98a}.vs b{display:block;font-size:30px;color:#fff}
+.powerYou{color:#8fe3ff}.powerEnemy{color:#ffb0a0}
+#messageBar{height:34px;margin:8px 0 2px;text-align:center;font-size:18px;font-style:italic;color:#ffe9b8;
+ background:#04161e99;border-radius:999px;line-height:34px;border:1px solid #c9a45c55}
+#actions{display:flex;flex-direction:column;gap:10px;width:188px;flex:none}
+button{font-family:inherit;cursor:pointer;border-radius:12px;border:2px solid #c9a45c;padding:11px 8px;font-size:17px;font-weight:bold;letter-spacing:1px}
+button small{font-size:11.5px;font-weight:normal;letter-spacing:0}
+#endBtn{background:linear-gradient(#e8b64c,#b97e22);color:#2a1a05;box-shadow:0 5px 0 #6d4a0e}
+#endBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #6d4a0e}
+#bankBtn{background:#0d5a6e;color:#dff4f8}
+footer{text-align:center;font-size:13.5px;color:#9fc6d1;padding-top:4px}footer b{color:#ffd98a}
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:5}
+#overlay.show{display:flex;background:#03141bcc}
+.panel{text-align:center;width:760px;padding:44px 54px;border-radius:24px;border:3px solid #c9a45c;
+ background:radial-gradient(600px 260px at 50% 0,#2b7a8c66,transparent),linear-gradient(#0e465c,#062633);box-shadow:0 24px 60px #000}
+.panel .bigGlyph{font-size:74px}.panel h1{font-size:64px;letter-spacing:6px;color:#ffd98a;text-shadow:0 3px 0 #000}
+.panel h2{font-size:21px;font-style:italic;color:#bfe3ea;margin:6px 0 18px;font-weight:normal}
+.panel p{font-size:18px;line-height:1.5;color:#f4e9d4}
+.panel .rules{display:flex;gap:14px;margin:22px 0}
+.panel .rule{flex:1;background:#04161e99;border:1px solid #c9a45c66;border-radius:14px;padding:14px;font-size:15.5px;line-height:1.45}
+.panel .rule b{display:block;font-size:19px;color:#ffd98a;margin-bottom:5px}
+.panel button{font-size:23px;padding:15px 44px;background:linear-gradient(#e8b64c,#b97e22);color:#2a1a05}
+.lane .card:hover{transform:translateY(-4px)}
+.damageFloat{position:absolute;font-size:34px;font-weight:bold;color:#ffdf6b;text-shadow:0 2px 0 #000;animation:floatUp 1.1s both;pointer-events:none;z-index:4}
+@keyframes floatUp{from{opacity:0;transform:translateY(12px)}25%{opacity:1}to{opacity:0;transform:translateY(-46px)}}

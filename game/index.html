@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidechart — Duel of the Ninth Harbor</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="harbor">
+  <header id="topbar">
+    <div class="brand">⚓ TIDECHART <span>Duel of the Ninth Harbor</span></div>
+    <div id="roundBadge">ROUND 1 · TIDE TURNS EACH ROUND</div>
+    <div id="shellBadge">🐚 <b id="shellCount">3</b> SHELLS</div>
+  </header>
+
+  <section id="opponentRow">
+    <div class="captain enemy">
+      <div class="portrait">🦀</div>
+      <div><div class="capName">CAPTAIN BRINE</div><div class="capSub">rival of the ninth harbor</div></div>
+      <div class="life enemyLife">♥ <b id="enemyLife">20</b></div>
+    </div>
+    <div id="intentBox">INTENT<br><b id="intentText">—</b></div>
+    <div id="enemyHand" class="hand enemyHand" aria-label="Opponent hand, face up"></div>
+    <div class="deckPile">🂠<span id="enemyDeck">24</span></div>
+  </section>
+
+  <main id="lanes" aria-label="Three harbor lanes"></main>
+
+  <div id="messageBar">Pick a card, then a lane. Match the lane's tide-suit for +2 power. Brine's INTENT is face-up — counter it.</div>
+
+  <section id="playerRow">
+    <div class="captain you">
+      <div class="portrait">🧭</div>
+      <div><div class="capName">YOU · HARBORMASTER</div><div class="capSub">open hand, honest tide</div></div>
+      <div class="life yourLife">♥ <b id="yourLife">20</b></div>
+    </div>
+    <div id="yourHand" class="hand yourHand" aria-label="Your hand"></div>
+    <div id="actions">
+      <button id="bankBtn">🐚 BANK CARD<br><small>B · discard → +1 shell</small></button>
+      <button id="endBtn">END TURN ⚓<br><small>SPACE · resolve lanes</small></button>
+    </div>
+  </section>
+
+  <footer>Keys <b>1–6</b> pick card · <b>Q W E</b> play to lane · <b>B</b> bank · <b>SPACE</b> end turn · mouse: click card, click lane &nbsp;|&nbsp; Same value in two lanes = combo: draw + heal 1</footer>
+
+  <div id="overlay"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
